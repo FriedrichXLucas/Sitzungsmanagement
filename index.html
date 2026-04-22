@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+		<title>StuPa</title>
+		<style>
+			main {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 2em;
+			}
+
+			header {
+				display: flex;
+				gap: 1em;
+				margin-top: 1em;
+				margin-bottom: 1em;
+			}
+
+			article > .action {
+				display: flex;
+				align-items: end;
+				justify-content: end;
+				margin-top: 1em;
+			}
+
+			.material-symbols-outlined {
+				display: inline-block;
+				width: var(--kern-metric-dimension-default, 24px);
+				height: var(--kern-metric-dimension-default, 24px);
+				min-width: var(--kern-metric-dimension-default, 24px);
+				min-height: var(--kern-metric-dimension-default, 24px);
+			}
+
+			.kern-mat-icon {
+				color: var(--kern-color-layout-text-default, #fff);
+			}
+
+			.kern-mat-icon-lbl {
+				color: var(--kern-color-action-default, #1a3da5);
+			}
+
+			.kern-mat-icon.active {
+				color: var(--kern-color-action-default, #1a3da5);
+			}
+
+			button.green > .kern-mat-icon {
+				color: var(--kern-color-feedback-success, rgb(31, 165, 26));
+			}
+
+			/*td > button {
+				min-height: fit-content !important;
+			}*/
+
+			.kern-table__header,
+			.kern-table__cell {
+				vertical-align: middle;
+			}
+
+			/* TODO: Check if .active class is nesseserry */
+			.kern-table__row[active], .kern-table__row.active {
+				background-color: var(--kern-color-feedback-success-background);
+			}
+
+			.kern-table__row.speech {
+				background-color: var(--kern-color-feedback-info-background);
+			}
+
+			.kern-form-input {
+				width: fit-content;
+			}
+
+			input {
+				width: 200px;
+			}
+
+			#filters {
+				display: flex;
+				gap: 0.5em;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			.filter {
+				cursor: pointer;
+				user-select: none;
+			}
+
+			.formHeader{
+				display: flex;
+				justify-content: center;
+				margin-bottom: 1em;
+			}
+
+			#dragger[active], #status[active] {
+				background-color: var(--kern-color-feedback-info-background);
+			}
+
+		</style>
+		<script type="module" src="./src/main.js"></script>
+	</head>
+	<body>
+		<main>
+			<article>
+				<span class="formHeader">
+					<span class="kern-form-check">
+						<input class="kern-form-check__checkbox" id="onlyPresent" name="onlyPresent" type="checkbox" />
+						<label class="kern-label" for="onlyPresent">Nur Anwesende</label>
+					</span>
+				</span>
+					<span id="filters"></span>
+				</header>
+				<table class="kern-table">
+					<caption class="kern-title">
+						Personen
+					</caption>
+
+					<thead class="kern-table__head">
+						<tr class="kern-table__row">
+							<th scope="col" class="kern-table__header">Nr.</th>
+							<th scope="col" class="kern-table__header">Name</th>
+							<!--<th scope="col" class="kern-table__header">Kommt</th>
+							<th scope="col" class="kern-table__header">Geht</th>-->
+							<th scope="col" class="kern-table__header">Timer</th>
+							<th scope="col" class="kern-table__header">RS</th>
+							<th scope="col" class="kern-table__header">Aktion</th>
+						</tr>
+					</thead>
+
+					<tbody class="kern-table__body" id="persons"></tbody>
+				</table>
+				<section class="action">
+					<button class="kern-btn kern-btn--secondary" id="addPerson">
+						<span class="kern-mat-icon material-symbols-outlined" aria-hidden="true">add</span>
+						<span class="kern-label kern-sr-only">Hinzufügen</span>
+					</button>
+				</section>
+			</article>
+			<article>
+				<h3 class="kern-title kern-title--large">Tagesordnung</h3>
+				<header>
+					<button class="kern-btn kern-btn--secondary" id="dragger">
+						<span class="kern-mat-icon-lbl material-symbols-outlined" aria-hidden="true">drag_indicator</span>
+						<span class="kern-label">Anpassen</span>
+					</button>
+					<button class="kern-btn kern-btn--secondary" id="status">
+						<span class="kern-mat-icon-lbl material-symbols-outlined" aria-hidden="true">play_circle</span>
+						<span class="kern-label">Starten</span>
+					</button>
+					<button class="kern-btn kern-btn--secondary" id="statusEnd" style="display: none;">
+						<span class="kern-mat-icon-lbl material-symbols-outlined" aria-hidden="true">stop_circle</span>
+						<span class="kern-label">Sitzung beenden</span>
+					</button>
+				</header>
+				<table class="kern-table">
+					<caption class="kern-title">
+						TOP'S
+					</caption>
+
+					<thead class="kern-table__head">
+						<tr class="kern-table__row">
+							<th scope="col" class="kern-table__header">Nr.</th>
+							<th scope="col" class="kern-table__header">Titel</th>
+							<th scope="col" class="kern-table__header">Verantwortlich</th>
+							<th scope="col" class="kern-table__header">Beginn</th>
+							<th scope="col" class="kern-table__header">Ende</th>
+							<th scope="col" class="kern-table__header">Aktion</th>
+						</tr>
+					</thead>
+
+					<tbody class="kern-table__body" id="agenda"></tbody>
+				</table>
+				<section class="action">
+					<button class="kern-btn kern-btn--secondary" id="addAgendaItem">
+						<span class="kern-mat-icon material-symbols-outlined" aria-hidden="true">add</span>
+						<span class="kern-label kern-sr-only">Hinzufügen</span>
+					</button>
+				</section>
+			</article>
+			</article>
+		</main>
+	</body>
+</html>
+
